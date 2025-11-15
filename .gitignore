@@ -1,0 +1,6 @@
+target/
+*.sh
+INSTALL.md
+*.txt
+bak/
+logs/
