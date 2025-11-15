@@ -7,6 +7,7 @@
 ## 功能特性
 
 ### 1. 数据采集模块
+
 - ✅ 手工单条录入人口信息
 - ✅ 批量导入人口数据
 - ✅ 多线程并发模拟大规模数据录入
@@ -14,11 +15,13 @@
 - ✅ 操作日志自动记录（记录执行时间、操作类型等）
 
 ### 2. 数据处理模块
+
 - ✅ 死亡人口归档（调用存储过程）
 - ✅ 逻辑删除机制
 - ✅ 数据溯源（记录采集人学号）
 
 ### 3. 数据分析模块
+
 - ✅ 基础统计（总人口、性别比、平均年龄）
 - ✅ 年龄分组统计（0-14岁、15-64岁、65岁以上）
 - ✅ 教育程度分布统计
@@ -26,6 +29,7 @@
 - ✅ 采集员工作量排名
 
 ### 4. 数据管理模块
+
 - ✅ 元数据管理（采集人溯源）
 - ✅ 操作日志记录
 - ✅ 采集员统计（通过触发器自动更新）
@@ -33,6 +37,7 @@
 ## 技术架构
 
 ### 技术栈
+
 - **开发语言**: Java 11
 - **数据库**: MySQL 8.0
 - **连接池**: HikariCP 5.0.1
@@ -72,11 +77,13 @@ census-system/
 ### 概念模型（ER模型）
 
 **核心实体：**
+
 1. **人口信息 (Population)** - 主实体
 2. **死亡人口 (DeceasedPopulation)** - 归档实体
 3. **字典表 (Dictionary)** - 民族、教育、婚姻状况、省份等
 
 **关系：**
+
 - 人口 → 民族（N:1）
 - 人口 → 教育程度（N:1）
 - 人口 → 婚姻状况（N:1）
@@ -92,6 +99,7 @@ census-system/
 3. **第三范式 (3NF)**: 消除了传递依赖，通过字典表存储民族、教育等属性
 
 **为什么这样设计？**
+
 - ✅ 字典表独立：便于维护和扩展（如新增民族类型）
 - ✅ 减少数据冗余：民族名称等只存储一次
 - ✅ 保证数据一致性：通过外键约束
@@ -115,12 +123,14 @@ CREATE INDEX idx_pop_age_group ON population(birth_date, gender);
 ```
 
 **索引选择理由：**
+
 - `birth_date`: 年龄统计查询频繁
 - `ethnicity_id`, `education_id`: 分组统计必需
 - `collector_id`: 采集员排名查询
 - `is_active`: 过滤无效数据，几乎所有查询都需要
 
 **性能对比：**
+
 - 无索引：全表扫描，10万数据查询 ~2000ms
 - 有索引：索引扫描，10万数据查询 ~50ms
 - 提升：约40倍性能提升
@@ -145,6 +155,7 @@ CREATE VIEW v_collector_ranking AS ...
 ```
 
 **设计理由：**
+
 - ✅ 简化查询：应用层直接查询视图，无需多表JOIN
 - ✅ 数据脱敏：可创建脱敏视图隐藏敏感信息
 - ✅ 权限控制：不同用户组访问不同视图
@@ -207,6 +218,7 @@ mvn -version
 - **Windows 10/非 WSLg 场景**：在宿主机安装并启动 VcXsrv/X410 等 X Server，监听 `:0`，并允许来自 127.0.0.1/内网的连接。WSL 侧运行 `./run.sh` 时脚本会自动把 `DISPLAY` 设置为 `/etc/resolv.conf` 中的宿主机 IP 并开启 `LIBGL_ALWAYS_INDIRECT=1`。
 
 **手动验证：**
+
 ```bash
 echo $DISPLAY          # 期望输出 10.x.x.x:0 或 :0
 sudo apt install x11-apps
@@ -275,16 +287,19 @@ mvn clean package
 ### 5. 运行系统
 
 **方式一：使用Maven运行**
+
 ```bash
 mvn exec:java -Dexec.mainClass="com.census.ui.MainApplication"
 ```
 
 **方式二：运行JAR包**
+
 ```bash
 java -jar target/census-system-1.0-SNAPSHOT-jar-with-dependencies.jar
 ```
 
 **方式三：IDE运行**
+
 - 在IDE中导入Maven项目
 - 运行 `com.census.ui.MainApplication` 类的main方法
 
@@ -350,6 +365,7 @@ Connection conn = DatabaseConnectionManager.getConnection();
 ```
 
 **优势：**
+
 - ✅ 连接池统一管理，避免连接泄漏
 - ✅ 配置集中化，便于切换数据库
 - ✅ 便于监控和性能优化
@@ -367,6 +383,7 @@ populationService.simulateConcurrentInsert(
 ```
 
 **测试结果：**
+
 - 5线程 × 1000条/线程 = 5000条数据
 - 平均插入速度：约2000-3000条/秒
 - 操作日志自动记录执行时间
@@ -380,6 +397,7 @@ CALL sp_process_death_registration(id_card, death_date, death_reason, operator);
 ```
 
 **流程：**
+
 1. 检查人口是否存在且有效
 2. 插入死亡归档表
 3. 标记原记录为无效（逻辑删除）
@@ -493,6 +511,7 @@ ORDER BY count DESC;
 ### Q1: 连接数据库失败？
 
 **A:** 检查以下几点：
+
 - MySQL服务是否启动：`sudo systemctl status mysql`
 - 用户名密码是否正确（root/123321）
 - 数据库是否已创建：census_system
@@ -500,7 +519,8 @@ ORDER BY count DESC;
 
 ### Q2: 编译失败？
 
-**A:** 
+**A:**
+
 ```bash
 # 清理Maven缓存
 mvn clean
@@ -515,13 +535,15 @@ java -version  # 需要Java 11+
 ### Q3: 界面乱码？
 
 **A:** 确保数据库和连接都使用UTF-8编码：
+
 ```properties
 db.url=...&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci
 ```
 
 ### Q4: 并发插入失败？
 
-**A:** 
+**A:**
+
 - 检查身份证号是否重复（主键冲突）
 - 检查数据库连接池大小是否足够
 - 查看error日志：`logs/census-system.log`
@@ -536,37 +558,37 @@ db.url=...&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci
 6. **异常检测**: 自动检测年龄>150等异常数据
 7. **重复数据检测**: 自动识别并合并重复记录
 
-## 实验报告要点
+## 要点
 
-### 1. ER图设计 (10%)
+### 1. ER图设计
+
 - 绘制完整的实体-关系图
 - 标注主键、外键、基数
 
-### 2. 范式分析 (20%)
+### 2. 范式分析
+
 - 说明达到3NF
 - 解释为什么这样拆分表
 - 说明为什么不再合并/拆分
 
-### 3. 索引设计 (10%)
+### 3. 索引设计
+
 - 列出所有索引及用途
 - 对比有/无索引的性能差异
 - 截图查询执行计划
 
-### 4. 视图设计 (10%)
+### 4. 视图设计
+
 - 说明每个视图的用途
 - 解释如何保证安全性
 - 展示视图查询结果
 
-### 5. 系统实现 (30%)
+### 5. 系统实现
+
 - 展示界面截图
 - 展示并发测试结果
 - 展示操作日志
 - 展示统计结果
-
-### 6. 报告质量 (20%)
-- 结构清晰、逻辑严密
-- 图表丰富、数据翔实
-- 原创度高、查重率<30%
 
 ## 许可证
 
@@ -576,7 +598,10 @@ db.url=...&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci
 
 如有问题，请查看系统日志或联系开发者。
 
+[开发者邮箱](wumianqian@gmail.com)
+
 ---
+
 **开发完成时间**: 2025-11-02
 **数据库**: MySQL 8.0
 **开发语言**: Java 11
