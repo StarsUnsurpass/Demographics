@@ -4,3 +4,4 @@ INSTALL.md
 *.txt
 bak/
 logs/
+.idea/
