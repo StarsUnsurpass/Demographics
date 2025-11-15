@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>人口普查系统 · Web 控制台</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+    <h1>人口普查系统 · Web 控制台</h1>
+    <p>直接在浏览器中进行查询、统计与录入，无需宿主桌面图形环境。</p>
+</header>
+
+<main>
+    <section class="card" id="overview">
+        <div>
+            <h2>总量统计</h2>
+            <p class="metric"><span id="totalPopulation">--</span></p>
+            <button id="refreshTotal" class="primary">刷新</button>
+        </div>
+        <div>
+            <h2>基础统计</h2>
+            <button id="loadStats" class="secondary">加载指标</button>
+            <pre id="statsArea">点击加载以查看基础统计数据</pre>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-header">
+            <h2>人口查询</h2>
+            <button id="executeQuery" class="primary">执行查询</button>
+        </div>
+        <form id="queryForm" class="form-grid">
+            <label>身份证号
+                <input type="text" name="idCard" maxlength="18">
+            </label>
+            <label>姓名
+                <input type="text" name="name">
+            </label>
+            <label>性别
+                <select name="gender">
+                    <option value="">不限</option>
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                </select>
+            </label>
+            <label>户籍省份
+                <select name="provinceName" id="queryProvince">
+                    <option value="">不限</option>
+                </select>
+            </label>
+            <label>最小年龄
+                <input type="number" min="0" name="minAge">
+            </label>
+            <label>最大年龄
+                <input type="number" min="0" name="maxAge">
+            </label>
+            <label>返回条数
+                <input type="number" min="10" max="2000" name="limit" value="200">
+            </label>
+        </form>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>身份证号</th>
+                    <th>姓名</th>
+                    <th>性别</th>
+                    <th>年龄</th>
+                    <th>民族</th>
+                    <th>学历</th>
+                    <th>户籍省份</th>
+                    <th>采集员</th>
+                    <th>数据来源</th>
+                </tr>
+                </thead>
+                <tbody id="queryResult">
+                <tr><td colspan="10" style="text-align: center;">暂无数据</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-header">
+            <h2>手工录入</h2>
+            <button id="submitManual" class="primary">保存</button>
+        </div>
+        <form id="manualForm" class="form-grid">
+            <label>身份证号
+                <input type="text" name="idCard" required maxlength="18">
+            </label>
+            <label>姓名
+                <input type="text" name="name" required>
+            </label>
+            <label>曾用名
+                <input type="text" name="formerName">
+            </label>
+            <label>性别
+                <select name="gender" required>
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                </select>
+            </label>
+            <label>出生日期
+                <input type="date" name="birthDate" required>
+            </label>
+            <label>民族
+                <select name="ethnicityId" id="manualEthnicity" required></select>
+            </label>
+            <label>婚姻状况
+                <select name="maritalStatusId" id="manualMarital" required></select>
+            </label>
+            <label>教育程度
+                <select name="educationId" id="manualEducation" required></select>
+            </label>
+            <label>户籍省份
+                <select name="householdProvinceId" id="manualHouseholdProvince" required></select>
+            </label>
+            <label>户籍城市
+                <input type="text" name="householdCity">
+            </label>
+            <label>户籍区县
+                <input type="text" name="householdDistrict">
+            </label>
+            <label>户籍地址
+                <input type="text" name="householdAddress">
+            </label>
+            <label>现居省份
+                <select name="residenceProvinceId" id="manualResidenceProvince">
+                    <option value="">-- 未选择 --</option>
+                </select>
+            </label>
+            <label>现居城市
+                <input type="text" name="residenceCity">
+            </label>
+            <label>现居区县
+                <input type="text" name="residenceDistrict">
+            </label>
+            <label>现居地址
+                <input type="text" name="residenceAddress">
+            </label>
+            <label>户口类型
+                <select name="householdTypeId" id="manualHouseholdType" required></select>
+            </label>
+            <label>月收入(元)
+                <input type="number" step="0.01" min="0" name="monthlyIncome">
+            </label>
+            <label>住房面积(㎡)
+                <input type="number" step="0.01" min="0" name="housingArea">
+            </label>
+            <label>采集员学号
+                <input type="text" name="collectorId" required>
+            </label>
+            <label>数据来源
+                <input type="text" name="dataSource" value="WEB_PORTAL">
+            </label>
+        </form>
+    </section>
+
+    <section class="card">
+        <div class="section-header">
+            <h2>实时日志</h2>
+            <button id="clearLog" class="secondary">清空</button>
+        </div>
+        <pre id="logArea">系统尚未开始运行任务</pre>
+    </section>
+</main>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
